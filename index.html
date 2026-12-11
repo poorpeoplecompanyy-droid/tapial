@@ -493,9 +493,10 @@ dialog[open]::backdrop{animation:fade .4s var(--ease)}
     var body={correo:v,prenda:pren.value,talla:form.querySelector('input[name=talla]:checked').value,consentimiento:'Acepta recibir un aviso sobre su reserva',_subject:'Nueva reserva TAPIAL',_template:'table',_captcha:'false',_honey:form.querySelector('[name=_honey]').value};
     sub.disabled=true; sub.textContent='Enviando…';
     var fail=function(){sub.disabled=false;sub.textContent='Reservar';er.textContent='No hemos podido enviar la reserva. Revisa tu conexión e inténtalo de nuevo.';er.hidden=false};
-    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
+    var ac=new AbortController(), to=setTimeout(function(){ac.abort()},15000);
+    fetch(ENDPOINT,{signal:ac.signal,method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
       .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(r.ok&&String(j.success)!=='false'){form.hidden=true;ok.hidden=false;ok.querySelector('button').focus()}else{fail()}})})
-      .catch(fail);
+      .catch(fail).then(function(){clearTimeout(to)});
   });
 })();
 </script>
