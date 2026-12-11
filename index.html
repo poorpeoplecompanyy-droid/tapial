@@ -221,6 +221,15 @@ dialog[open]::backdrop{animation:fade .4s var(--ease)}
 .consent{display:grid;grid-template-columns:auto 1fr;gap:var(--s-3);align-items:start;font:400 var(--fs-sm)/1.5 var(--f-mono);color:var(--text);cursor:pointer}
 .consent input{width:24px;height:24px;margin:0;accent-color:var(--sombra)}
 .sheet .err{color:#8A2E1A;font:500 var(--fs-sm)/1.5 var(--f-mono)}
+details.priv{font:400 .8rem/1.5 var(--f-mono);color:var(--text-2)}
+details.priv summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:.5rem;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--albero);text-decoration-thickness:1px;list-style:none}
+details.priv summary::-webkit-details-marker{display:none}
+details.priv summary::after{content:"+";font:400 1rem/1 var(--f-mono);text-decoration:none;transition:transform .35s var(--spring)}
+details.priv[open] summary::after{transform:rotate(45deg)}
+details.priv summary:focus-visible{outline:3px solid var(--focus,var(--barro));outline-offset:3px;border-radius:4px}
+.priv-body{display:grid;gap:.6rem;padding:.25rem 0 .75rem;max-width:40rem}
+.priv-body a{color:var(--text);text-underline-offset:3px}
+.priv-foot{margin-top:var(--s-6)}
 .sheet .privacy{font:400 .8rem/1.5 var(--f-mono);color:var(--text-2)}
 .sheet .ok{padding:var(--s-4);border-radius:var(--r-sm);background:#E9E3D6;font:400 var(--fs-sm)/1.5 var(--f-mono)}
 .sheet .btn{width:100%}
@@ -386,8 +395,11 @@ dialog[open]::backdrop{animation:fade .4s var(--ease)}
     <div class="row">
       <span class="logo" role="img" aria-label="TAPIAL"></span>
       <p><a href="https://instagram.com/tapial.atelier" rel="noopener noreferrer">@tapial.atelier</a> en Instagram</p>
-      <p>Precios orientativos, sin confirmar.<br>Marca inventada. Ejercicio de diseño.</p>
+      <p>Precios orientativos, sin confirmar.</p>
     </div>
+    <details class="priv priv-foot" id="privacidad"><summary>Política de privacidad</summary><div class="priv-body"><p>Usamos tu correo, la prenda elegida y tu talla solo para avisarte del lanzamiento de la primera tanda de TAPIAL.</p>
+<p>No los cedemos a terceros ni los usamos para otros fines. El envío de la reserva se tramita a través de FormSubmit, un servicio de formularios.</p>
+<p>Puedes pedir la baja o el borrado de tus datos en cualquier momento escribiendo a <a href="mailto:poorpeoplecompanyy@gmail.com">poorpeoplecompanyy@gmail.com</a>.</p></div></details>
   </div>
 </footer>
 
@@ -425,7 +437,9 @@ dialog[open]::backdrop{animation:fade .4s var(--ease)}
         <label class="consent"><input id="r-consent" name="consent" type="checkbox" required><span>Acepto recibir un aviso sobre mi reserva.</span></label>
         <p class="err" id="r-error" role="alert" hidden></p>
         <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-        <p class="privacy">Política de privacidad <span class="mark">[por confirmar]</span></p>
+        <details class="priv"><summary>Política de privacidad</summary><div class="priv-body"><p>Usamos tu correo, la prenda elegida y tu talla solo para avisarte del lanzamiento de la primera tanda de TAPIAL.</p>
+<p>No los cedemos a terceros ni los usamos para otros fines. El envío de la reserva se tramita a través de FormSubmit, un servicio de formularios.</p>
+<p>Puedes pedir la baja o el borrado de tus datos en cualquier momento escribiendo a <a href="mailto:poorpeoplecompanyy@gmail.com">poorpeoplecompanyy@gmail.com</a>.</p></div></details>
         <button class="btn" type="submit">Reservar</button>
       </div>
     </form>
